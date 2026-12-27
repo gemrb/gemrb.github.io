@@ -30,7 +30,7 @@ be avoided. The hardcoded token list:
 
 **Examples:**
 
-    ClassTitle = CommonTables.Classes.GetValue (Class, 'CAP_REF', GTV_REF)
+    ClassTitle = CommonTables.ClassText.GetValue (Class, 'MIXED', GTV_REF)
     GemRB.SetToken ('CLASS', ClassTitle)
     # force an update of the string by refetching it
     TextArea.SetText (GemRB.GetString (16480))

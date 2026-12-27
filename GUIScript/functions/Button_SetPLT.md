@@ -7,7 +7,7 @@ module: _GemRB
 
 **Description:** Sets the Picture of a Button Control from a PLT file. 
 Sets up the palette based on the colors contained in ColorDict, where 
-the key is the stat coresponding to the color.
+the key is the stat corresponding to the color.
 
 **Parameters:**
   * PLTResRef - the name of the picture (a .plt resref)

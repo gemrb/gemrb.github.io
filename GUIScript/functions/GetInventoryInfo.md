@@ -12,7 +12,7 @@ module: GemRB
 
 **Return value:** dictionary
   * 'FistSlot'
-  * 'MagicSlot' - The magic slot if a magic weapon was spawned, None othewise.
+  * 'MagicSlot' - The magic slot if a magic weapon was spawned, None otherwise.
   * 'WeaponSlot' - The first melee slot.
   * 'UsedSlot' - The equipped slot, the fist slot if nothing is equipped.
   * 'HasEquippedAbilities' - Whether any inventory item is granting a usable ability

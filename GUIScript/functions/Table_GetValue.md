@@ -22,6 +22,13 @@ of the same type, unless Type is specified and different.
     * GTV_STAT 2 - stat symbol (translated to numeric - value of stat)
     * GTV_REF 3 - string reference (expanded to string)
 
-**Return value:** numeric or string, based on the indices or type
+**Return value:** numeric or string, based on the indices or Type. If
+both the row and column parameters are None, the default table value.
+
+**Examples:**
+
+RumourTable = GemRB.LoadTable ('donarumr')
+RumourFactor = RumourTable.GetValue ('RUMORRATE', 'VALUE', GTV_INT)
+RumourDefault = RumourTable.GetValue (None, None)
 
 **See also:** [GetSymbolValue](GetSymbolValue.md), [Table_FindValue](Table_FindValue.md), [LoadTable](LoadTable.md)
