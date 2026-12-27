@@ -98,9 +98,32 @@ That is often enough, so do not fiddle with the other paths too much.
 
   - **Logging**=(0|1)
     By default (set to 1) logging is enabled and several loggers are used depending
-    on the plaftorm. Use 0 to disable all logging, which can help in performance
+    on the platform. Use 0 to disable all logging, which can help in performance
     critical settings.
 
+  - **PathfinderThreadsCount** =INT
+    How many worker threads the PathFinderScheduler should spawn.
+    Correct values range from -1 to 65535:
+          -1: automatic detection (the default)
+           0: the path calculations run on the main thread
+     1-65535: set explicitly how many workers will be spawned
+
+    The automatic detection will spawn N-1 workers for your N hardware supported
+    threads, but never fewer than 2 and never more than 8.
+
+  - **PathfinderMainThreadMode** =(immediate|queued)
+    Describes the mode in which PathFinderScheduler will execute calculations on the main thread. Defaults to "immediate".
+    Does nothing if any worker thread is spawned.
+    - *immediate*:
+      all paths will be calculated immediately when requested, with complete
+      bypass of the scheduler internal queues. This closely resembles the
+      legacy implementation.
+    - *queued*:
+      all path requests will be driven through the scheduler's
+      queue system, but calculated on the main thread. This will cause the path
+      delivery to be delayed the same way as with worker threads, mimicking the
+      multithreaded model. Useful to debug issues with the multithreaded pathfinder
+      disregarding any thread-safety concerns.
 
 # Video Parameters:
 
@@ -295,7 +318,7 @@ Set this parameter to *1* on Unix-like systems.
     Path where GemRB looks for additional font files. It is meant to be
     used with the TTF font plugin and fonts.2da as a way to specify
     where to look for system or other external fonts. Check the online
-    documentation for the details. It is not set by default.
+    documentation for the details.
 
 # Input Parameters:
 
@@ -353,7 +376,11 @@ Set this parameter to *1* on Unix-like systems.
     this. It is enabled by default.
 
   - **GamepadSupport**=(0|1)
-    Set to 0 to disable. Sometimes needed on Windows if startup is delayed.
+    Set to 0 to disable gamepad/joystick support entirely.
+    This is useful if you handle such input separately and in case of bugs:
+    On some Windows systems, SDL's joystick subsystem initialization can hang
+    for 30+ seconds due to device enumeration issues (e.g. WMI timeouts).
+    If the game takes abnormally long to start, try disabling this. The default is 1.
 
   - **GamepadPointerSpeed**=INT
     Pointer movement speed with gamepads. The default is 10.
