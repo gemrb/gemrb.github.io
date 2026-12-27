@@ -32,7 +32,7 @@ Full changelog digest:
         - save game and ee compatibility, effects, projectiles, big-endian support
         - bugfixes
 
-Thanks to everyone that contributed their time, including:
+**Thanks to everyone that contributed** their time, including:
 Alejandro Sanchez, BobbyBicc, Bubb13, CodeSpartan, Dariusz Pyś, Deremon, Florian Piesche, Ilya Lapshin, Jaka Kranjc, Jan D., Lucas Z.,
 MarcelHB, MaxUaLLM, Mingun, NginxL, NigridsVa, Peter Jun Koh, Riyansh Jaiswal, Rodrigo Santellan, Rohan Ranjan, SaunkHog, Sysex89,
 Tom Kidd, Tomsod, agodumov, athendrix, billbeans, burner1024, david-ct, davidagnome, des1roer, figere99, grayTuxedo, hyperspace9k1,
