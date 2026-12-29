@@ -15,6 +15,8 @@ system additions and the reinstatement of big endian support.
 
 Sources and packages are available. You can get them from [here](https://gemrb.org/Install).
 
+**NOTE**: on the 29th a patch release 0.9.6.1 was made to fix a last minute regression related to traps and two build system problems on FreeBSD.
+
 Full changelog digest:
 
     GemRB v0.9.6 (2026-12-27)
